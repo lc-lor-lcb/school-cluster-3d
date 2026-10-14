@@ -6,7 +6,7 @@
 
 const FOV_ANGLE = 60;         // 視野角(度)
 const RAY_OFFSET = 0.3;       // 自己ヒットを避けるためのRayの前方オフセット
-const SIGHT_RADIUS = 50;      // プレイヤーを検知する半径(m)
+const SIGHT_RADIUS = 100;      // プレイヤーを検知する半径(m)
 const WATCH_TIME = 2;         // 振り向いている時間(秒)
 const BACK_TIME_FIRST = 3;    // 最初に背を向けている時間(秒)
 const BACK_TIME_MIN = 2;      // 2回目以降、背を向けている最小時間(秒)
@@ -38,11 +38,11 @@ function getEyeGlobalPose() {
 }
 
 function lookBack() {
-  $.setRotation(Quaternion.euler(0, 0, 0), { warp: true });
+  $.setRotation(Quaternion.euler(0, 90, 0), { warp: true });
 }
 
 function lookFront() {
-  $.setRotation(Quaternion.euler(0, 180, 0), { warp: true });
+  $.setRotation(Quaternion.euler(0, 270, 0), { warp: true });
 }
 
 // 無敵タイマーを進める(経過時間分だけ減らし、切れたプレイヤーは削除する)
@@ -79,7 +79,7 @@ function makeInvincible(playerId) {
 function checkPlayersInSight() {
   const eye = getEyeGlobalPose();
   const origin = eye.position;
-  const forward = new Vector3(0, 0, 1).applyQuaternion(eye.rotation);
+  const forward = new Vector3(-1, 0, 0).applyQuaternion(eye.rotation);//変更点
 
   const players = $.getPlayersNear(origin, SIGHT_RADIUS);
 

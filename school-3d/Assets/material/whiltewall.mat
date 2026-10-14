@@ -12,6 +12,7 @@ Material:
   m_Parent: {fileID: 2100000, guid: 3ca894807e6484b4b9463b19005e3dc6, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _EMISSION
   - _NORMALMAP
   m_InvalidKeywords: []
   m_LightmapFlags: 4
