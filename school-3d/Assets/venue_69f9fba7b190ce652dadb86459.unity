@@ -6111,7 +6111,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1101805493}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ce108e3354c62c345a1cbcdf1f965e21, type: 3}
   m_Name: 
@@ -6125,7 +6125,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1101805493}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 557c1287071b147459bb6f001560c6e2, type: 3}
   m_Name: 
@@ -6158,7 +6158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e61061896c654489a41575fc291bf4a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ClusterVR.CreatorKit.Item.Implements::ClusterVR.CreatorKit.Item.Implements.ScriptableItem
-  sourceCodeAsset: {fileID: 5022602860645237092, guid: 35a3a05732b3c3e4994de37ba1b12214, type: 3}
+  sourceCodeAsset: {fileID: 5022602860645237092, guid: 5f4a4580d3e44852aaeb6e5c46116757, type: 3}
   sourceCode: 
 --- !u!114 &1101805501
 MonoBehaviour:
@@ -8515,6 +8515,8 @@ MonoBehaviour:
     item: {fileID: 470616245}
   - id: stageBGM-4
     item: {fileID: 931470832}
+  - id: daruma
+    item: {fileID: 928614654}
 --- !u!114 &1443055901
 MonoBehaviour:
   m_ObjectHideFlags: 0

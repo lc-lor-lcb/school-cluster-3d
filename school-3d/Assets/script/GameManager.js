@@ -2,10 +2,11 @@
 // すでにあるGameManagerアイテムのScriptable Itemに、このスクリプトを設定してください。
 //
 // 【設定必須】
-// このアイテムに World Item Reference List を追加し、以下の3つを登録してください。
+// このアイテムに World Item Reference List を追加し、以下を登録してください。
 // ・WinnerUIアイテムを "winnerUI" というIDで
 // ・LobbyBGMアイテムを "lobbyBGM" というIDで
-// ・StageBGMアイテムを "stageBGM" というIDで
+// ・StageBGMアイテムを "stageBGM-1" 〜 "stageBGM-4" というIDで
+// ・だるまアイテム(DarumaController.js)を "daruma" というIDで
 
 $.onStart(() => {
   $.state.isRunning = false;
@@ -15,6 +16,9 @@ $.onReceive((messageType, arg, sender) => {
   if (messageType === "startGame") {
     $.state.isRunning = true;
     $.log("GameManager: ゲーム開始");
+
+    // スタートボタンが押された瞬間に、だるまの音声と振り向きタイマーを開始する
+    sendToRef("daruma", "startGame", null);
 
     sendToRef("winnerUI", "resetText", null);
     sendToRef("lobbyBGM", "stop", null);
@@ -32,6 +36,9 @@ $.onReceive((messageType, arg, sender) => {
     $.state.isRunning = false; // 次の開始まで、以後の勝利判定をロック
 
     $.log(`GameManager: ${player.userDisplayName}の勝利`);
+
+    // だるまを待機状態に戻し、再生中の音声を止める
+    sendToRef("daruma", "gameEnd", null);
 
     sendToRef("winnerUI", "showWinner", player.userDisplayName);
     sendToRef("stageBGM-1", "stop", null);

@@ -1,13 +1,13 @@
 // クラフト機能: プレイヤーごとの所持素材・クラフトボタンを管理するPlayerScript
-// Pickaxe.jsのPlayerScriptコンポーネントに、このファイルを設定してください。
+// InventoryManager.jsのPlayerScriptコンポーネントに、このファイルを設定してください。
 //
 // 【設定必須】
-// ・つるはしのアイテムに World Item Reference List を追加し、CraftManagerを "craftManager" というIDで登録
-// ・つるはしのアイテムに Icon Asset List を追加し、3種類のアイコンを
+// ・InventoryManagerアイテムに World Item Reference List を追加し、CraftManagerを "craftManager" というIDで登録
+// ・InventoryManagerアイテムに Icon Asset List を追加し、3種類のアイコンを
 //   "barrier1Icon" / "barrier2Icon" / "barrier3Icon" として登録
 // ・シーンに「GameObject > UI > PlayerLocalUI – cluster」を1つ作成し、
 //   その中のSafeAreaの下にUI > Legacy > Textを1つ追加
-// ・別の空オブジェクトに Player Local Object Reference List を追加し、
+// ・InventoryManagerアイテムに Player Local Object Reference List を追加し、
 //   そのTextを "inventoryText" というIDで登録
 // ・ワールドのどこかにWorld Runtime Settingを追加し、Use Cluster HUD v2を有効化
 
